@@ -1,0 +1,2 @@
+const mongoose = require('mongoose');
+module.exports = mongoose.model('Address', new mongoose.Schema({ user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true }, label: { type: String, required: true }, recipient: String, phone: String, street: { type: String, required: true }, city: { type: String, required: true }, province: { type: String, required: true }, postalCode: String, country: { type: String, default: 'Pakistan' }, isDefault: { type: Boolean, default: false } }, { timestamps: true }));

@@ -1,0 +1,2 @@
+const mongoose = require('mongoose');
+module.exports = mongoose.model('Payment', new mongoose.Schema({ order: { type: mongoose.Schema.Types.ObjectId, ref: 'Order', required: true }, method: String, receiptUrl: String, status: { type: String, enum: ['Pending', 'Verified', 'Rejected'], default: 'Pending' }, verifiedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }, verifiedAt: Date }, { timestamps: true }));
